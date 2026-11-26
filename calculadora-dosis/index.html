@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calculadora de dosis</title>
 <meta name="theme-color" content="#5b21b6">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Conversor de mg, mL y rayitas de jeringa U-100 según la concentración del vial.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -17,6 +18,7 @@
 <style>
   /* Layout: cabecera violeta con tarjetas apiladas que suben sobre ella; una columna de 560px como máximo */
   :root {
+    color-scheme: light;
     --v-400: #a78bfa; --v-500: #8b5cf6; --v-600: #7c3aed;
     --bg: #f5f3ff; --card: #ffffff; --text: #1f1235; --muted: #6b5b8a;
     --line: #ddd6fe; --input-bg: #fffbea; --input-line: #f5d76e;
@@ -47,7 +49,16 @@
     --show-sun: block; --show-moon: none;
   }
 
+  :root[data-theme="light"] { color-scheme: light; }
+
   * { box-sizing: border-box; }
+
+  /* Casillas: sin estilo nativo del sistema, así siguen siempre el tema elegido */
+  input {
+    -webkit-appearance: none;
+    appearance: none;
+    background-clip: padding-box;
+  }
 
   body {
     margin: 0;
