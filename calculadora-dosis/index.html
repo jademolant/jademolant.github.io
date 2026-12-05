@@ -120,6 +120,46 @@
   .i-sun  { display: var(--show-sun); }
   .i-moon { display: var(--show-moon); }
 
+  /* ---------- Pestañas ---------- */
+  .tabs {
+    max-width: 560px;
+    margin: 18px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .tab {
+    display: block;
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--on-head);
+    cursor: pointer;
+    user-select: none;
+    transition: background .2s, color .2s;
+  }
+  .tab:focus-visible { outline: 3px solid var(--on-head); outline-offset: 1px; }
+  #tabDosis:checked ~ header label[for="tabDosis"],
+  #tabNiveles:checked ~ header label[for="tabNiveles"] {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(46, 16, 101, 0.2);
+  }
+  .sub-niveles { display: none; }
+  #tabNiveles:checked ~ header .sub-dosis { display: none; }
+  #tabNiveles:checked ~ header .sub-niveles { display: inline; }
+
+  .panel { display: grid; gap: 16px; min-width: 0; }
+  .panel-niveles { display: none; }
+  #tabNiveles:checked ~ main .panel-dosis { display: none; }
+  #tabNiveles:checked ~ main .panel-niveles { display: grid; }
+
   /* ---------- Layout ---------- */
   main {
     max-width: calc(560px + 32px);
@@ -151,7 +191,8 @@
   .badge {
     display: inline-grid;
     place-items: center;
-    width: 28px; height: 28px;
+    min-width: 28px; height: 28px;
+    padding: 0 6px;
     border-radius: 9px;
     background: var(--v-600);
     color: #fff;
@@ -266,6 +307,88 @@
     color: var(--muted);
     margin-top: 4px;
     font-weight: 600;
+  }
+
+  /* ---------- Niveles ---------- */
+  .level-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .level-row input {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 2px solid var(--input-line);
+    background: var(--input-bg);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .select-wrap { position: relative; }
+  .select-wrap select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 100%;
+    min-width: 104px;
+    padding: 0 34px 0 14px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 2px solid var(--input-line);
+    background: var(--input-bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .select-wrap select:focus {
+    outline: none;
+    border-color: var(--v-500);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25);
+  }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .level-list {
+    margin: 12px 0 0;
+    padding: 4px 14px;
+    list-style: none;
+    border-radius: 14px;
+    background: var(--result-bg);
+  }
+  .level-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .level-list li:first-child { border-top: none; }
+  .level-list .lv-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    text-align: right;
+    min-width: 0;
+  }
+  .level-list .lv-unit {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
   }
 
   .save-note {
@@ -408,12 +531,14 @@
 </head>
 <body>
 <input type="checkbox" id="helpToggle" class="toggle" aria-hidden="true" tabindex="-1">
+<input type="radio" name="tab" id="tabDosis" class="toggle" aria-hidden="true" tabindex="-1" checked>
+<input type="radio" name="tab" id="tabNiveles" class="toggle" aria-hidden="true" tabindex="-1">
 
 <header>
   <div class="header-inner">
     <div>
       <h1>Calculadora de dosis</h1>
-      <p>mg · mL · rayitas</p>
+      <p><span class="sub-dosis">mg · mL · rayitas</span><span class="sub-niveles">Estradiol · Testosterona</span></p>
     </div>
     <div class="header-actions">
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Cambiar entre modo claro y oscuro">
@@ -423,12 +548,18 @@
       <label for="helpToggle" class="icon-btn" role="button" tabindex="0" aria-label="Abrir ayuda">?</label>
     </div>
   </div>
+  <div class="tabs" role="tablist" aria-label="Secciones">
+    <label for="tabDosis" class="tab" role="tab" tabindex="0">Dosis</label>
+    <label for="tabNiveles" class="tab" role="tab" tabindex="0">Niveles</label>
+  </div>
 </header>
 
 <main>
   <div class="nojs-note">
     <strong>Este visor no ejecuta JavaScript</strong>, así que las casillas no recalculan aquí. Ábrela en Chrome u otro navegador para que funcione del todo.
   </div>
+
+  <div class="panel panel-dosis">
   <section class="card">
     <h2><span class="badge">⚙</span> Tu vial y tu jeringa</h2>
     <div class="config-grid">
@@ -487,6 +618,46 @@
       <div class="result"><div class="value" id="ticks_mg">—</div><div class="label">mg</div></div>
     </div>
   </section>
+  </div>
+
+  <div class="panel panel-niveles">
+  <section class="card">
+    <h2><span class="badge">E2</span> Estradiol</h2>
+    <label class="field-label" for="e2">Escribe tu nivel de estradiol</label>
+    <div class="level-row">
+      <input id="e2" type="text" inputmode="decimal" autocomplete="off" value="">
+      <div class="select-wrap">
+        <select id="e2_unit" aria-label="Unidad del estradiol">
+          <option value="pg/mL" selected>pg/mL</option>
+          <option value="ng/dL">ng/dL</option>
+          <option value="ng/mL">ng/mL</option>
+          <option value="µg/L">µg/L</option>
+          <option value="pmol/L">pmol/L</option>
+        </select>
+      </div>
+    </div>
+    <ul class="level-list" id="e2_list" aria-live="polite"></ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="badge">TT</span> Testosterona</h2>
+    <label class="field-label" for="tt">Escribe tu nivel de testosterona</label>
+    <div class="level-row">
+      <input id="tt" type="text" inputmode="decimal" autocomplete="off" value="">
+      <div class="select-wrap">
+        <select id="tt_unit" aria-label="Unidad de la testosterona">
+          <option value="pg/mL">pg/mL</option>
+          <option value="ng/dL">ng/dL</option>
+          <option value="ng/mL" selected>ng/mL</option>
+          <option value="µg/L">µg/L</option>
+          <option value="pmol/L">pmol/L</option>
+          <option value="nmol/L">nmol/L</option>
+        </select>
+      </div>
+    </div>
+    <ul class="level-list" id="tt_list" aria-live="polite"></ul>
+  </section>
+  </div>
 
   <p class="save-note"><span class="dot" id="saveDot"></span><span id="saveText">Tus datos se guardan solo en este navegador</span></p>
 </main>
@@ -499,6 +670,9 @@
       <label for="helpToggle" class="close-btn" role="button" tabindex="0" aria-label="Cerrar ayuda">×</label>
     </div>
     <div class="modal-body">
+      <h3>Pestaña Dosis</h3>
+      <p>Convierte entre mg, mL y rayitas de jeringa según tu vial.</p>
+
       <h3>⚙ Tu vial y tu jeringa</h3>
       <p><strong>Concentración:</strong> Los mg que hay en cada mL de tu vial. Si cambias de vial (por ejemplo a 50 o 20 mg/mL), cámbialo aquí y todo se recalcula.</p>
       <p><strong>Valor de 1 rayita:</strong> El volumen de cada rayita. En una jeringa de insulina estándar U-100 es <code>0,01</code> mL (100 rayitas = 1 mL).</p>
@@ -512,8 +686,13 @@
       <h3>3 · Convertir rayitas</h3>
       <p>La más práctica para el día a día o cuando hablas de dosis en "rayitas". Calcula los mL (<code>rayitas × valor de rayita</code>) y los mg (<code>mL × concentración</code>).</p>
 
+      <h3>Pestaña Niveles</h3>
+      <p>Convierte tus niveles en sangre de estradiol (E2) y testosterona (TT) entre unidades. Escribe el valor, elige en el desplegable la unidad que pone tu analítica y verás el mismo nivel en las demás unidades.</p>
+      <p><strong>Unidades de masa:</strong> <code>1 ng/mL = 1 µg/L = 100 ng/dL = 1.000 pg/mL</code></p>
+      <p><strong>Unidades molares:</strong> Dependen de cada hormona. Estradiol: <code>1 pg/mL = 3,671 pmol/L</code>. Testosterona: <code>1 ng/mL = 3,467 nmol/L = 3.467 pmol/L</code>.</p>
+
       <h3>Qué puedes tocar</h3>
-      <p>Las tres casillas grandes son las tuyas: Escribe y el resultado cambia al momento. Puedes usar coma o punto para los decimales.</p>
+      <p>Las casillas grandes son las tuyas: Escribe y el resultado cambia al momento. Puedes usar coma o punto para los decimales.</p>
       <p>Todo lo que escribes se guarda en este navegador, así que al volver a abrir la página lo encontrarás tal cual.</p>
 
       <div class="warning">Utilidad creada por Jade. Noviembre 2026</div>
@@ -643,6 +822,70 @@
   });
   calc();
 
+  // ---------- Niveles en sangre ----------
+  // Cuántos pg/mL equivale 1 unidad. pmol/L y nmol/L dependen de la masa molar:
+  // estradiol 272,38 g/mol y testosterona 288,42 g/mol.
+  const HORMONES = {
+    e2: { def: "pg/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "µg/L": 1000, "pmol/L": 272.38 / 1000 } },
+    tt: { def: "ng/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "µg/L": 1000, "pmol/L": 288.42 / 1000, "nmol/L": 288.42 } }
+  };
+
+  function fmtLevel(n) {
+    if (!Number.isFinite(n)) return "—";
+    const opts = Math.abs(n) >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 4 };
+    return new Intl.NumberFormat("es-ES", opts).format(n);
+  }
+
+  function calcLevel(key) {
+    const h = HORMONES[key];
+    const unit = $(key + "_unit").value;
+    const raw = $(key).value;
+    const v = parse(raw);
+    const pg = raw.trim() === "" ? NaN : v * h.factors[unit];
+    const list = $(key + "_list");
+    list.textContent = "";
+    Object.keys(h.factors).forEach((u) => {
+      if (u === unit) return;
+      const li = document.createElement("li");
+      const unitEl = document.createElement("span");
+      unitEl.className = "lv-unit";
+      unitEl.textContent = u;
+      const valEl = document.createElement("span");
+      valEl.className = "lv-value";
+      valEl.textContent = fmtLevel(pg / h.factors[u]);
+      li.append(unitEl, valEl);
+      list.appendChild(li);
+    });
+  }
+
+  Object.keys(HORMONES).forEach((key) => {
+    const input = $(key);
+    const select = $(key + "_unit");
+    const storedVal = load(key);
+    const storedUnit = load(key + "_unit");
+    input.value = storedVal !== null ? storedVal : "";
+    select.value = (storedUnit && HORMONES[key].factors[storedUnit]) ? storedUnit : HORMONES[key].def;
+
+    input.addEventListener("input", () => {
+      const v = input.value;
+      input.classList.toggle("invalid", v.trim() !== "" && isNaN(parse(v)));
+      save(key, v);
+      calcLevel(key);
+      flashSaved();
+    });
+    select.addEventListener("change", () => {
+      save(key + "_unit", select.value);
+      calcLevel(key);
+      flashSaved();
+    });
+    calcLevel(key);
+  });
+
+  // ---------- Pestañas ----------
+  if (load("tab") === "niveles") $("tabNiveles").checked = true;
+  $("tabDosis").addEventListener("change", () => save("tab", "dosis"));
+  $("tabNiveles").addEventListener("change", () => save("tab", "niveles"));
+
   // ---------- Modo claro / oscuro ----------
   const root = document.documentElement;
   const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -666,7 +909,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") helpToggle.checked = false;
   });
-  document.querySelectorAll('label[role="button"]').forEach((lbl) => {
+  document.querySelectorAll('label[role="button"], label[role="tab"]').forEach((lbl) => {
     lbl.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lbl.click(); }
     });
@@ -686,6 +929,15 @@
       save(key, value);
     });
     calc();
+    // Niveles: casillas vacías y unidades por defecto
+    Object.keys(HORMONES).forEach((key) => {
+      $(key).value = "";
+      $(key).classList.remove("invalid");
+      $(key + "_unit").value = HORMONES[key].def;
+      save(key, "");
+      save(key + "_unit", HORMONES[key].def);
+      calcLevel(key);
+    });
     helpToggle.checked = false;
     flashSaved();
   });
