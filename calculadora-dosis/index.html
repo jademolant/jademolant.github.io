@@ -359,6 +359,14 @@
     transform: translateY(-70%) rotate(45deg);
     pointer-events: none;
   }
+  .card-head { margin: 0 0 14px; }
+  .card-head h2 { margin: 0; }
+  .molar {
+    margin: 4px 0 0 38px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
   .level-list {
     margin: 12px 0 0;
     padding: 4px 14px;
@@ -366,15 +374,38 @@
     border-radius: 14px;
     background: var(--result-bg);
   }
-  .level-list li {
+  .level-list li { border-top: 1px solid var(--line); }
+  .level-list li:first-child { border-top: none; }
+  .lv-btn {
+    width: 100%;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 0;
-    border-top: 1px solid var(--line);
+    padding: 10px 6px;
+    margin: 0 -6px;
+    width: calc(100% + 12px);
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background .15s;
   }
-  .level-list li:first-child { border-top: none; }
+  .lv-btn:hover:not(:disabled) { background: var(--card); }
+  .lv-btn:active:not(:disabled) { transform: scale(0.99); }
+  .lv-btn:focus-visible { outline: 3px solid var(--v-500); outline-offset: 0; }
+  .lv-btn:disabled { cursor: default; }
+  .lv-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .lv-up {
+    flex-shrink: 0;
+    width: 16px; height: 16px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+  .lv-btn:disabled .lv-up { visibility: hidden; }
   .level-list .lv-value {
     font-size: 1.25rem;
     font-weight: 800;
@@ -537,7 +568,7 @@
 <header>
   <div class="header-inner">
     <div>
-      <h1>Calculadora de dosis</h1>
+      <h1><span class="sub-dosis">Calculadora de dosis</span><span class="sub-niveles">Calculadora niveles</span></h1>
       <p><span class="sub-dosis">mg · mL · rayitas</span><span class="sub-niveles">Estradiol · Testosterona</span></p>
     </div>
     <div class="header-actions">
@@ -622,7 +653,10 @@
 
   <div class="panel panel-niveles">
   <section class="card">
-    <h2><span class="badge">E2</span> Estradiol</h2>
+    <div class="card-head">
+      <h2><span class="badge">E2</span> Estradiol</h2>
+      <p class="molar">Masa molar: 272,38 g/mol</p>
+    </div>
     <label class="field-label" for="e2">Escribe tu nivel de estradiol</label>
     <div class="level-row">
       <input id="e2" type="text" inputmode="decimal" autocomplete="off" value="">
@@ -630,8 +664,7 @@
         <select id="e2_unit" aria-label="Unidad del estradiol">
           <option value="pg/mL" selected>pg/mL</option>
           <option value="ng/dL">ng/dL</option>
-          <option value="ng/mL">ng/mL</option>
-          <option value="µg/L">µg/L</option>
+          <option value="ng/mL">ng/mL - µg/L</option>
           <option value="pmol/L">pmol/L</option>
         </select>
       </div>
@@ -640,7 +673,10 @@
   </section>
 
   <section class="card">
-    <h2><span class="badge">TT</span> Testosterona</h2>
+    <div class="card-head">
+      <h2><span class="badge">TT</span> Testosterona</h2>
+      <p class="molar">Masa molar: 288,42 g/mol</p>
+    </div>
     <label class="field-label" for="tt">Escribe tu nivel de testosterona</label>
     <div class="level-row">
       <input id="tt" type="text" inputmode="decimal" autocomplete="off" value="">
@@ -648,8 +684,7 @@
         <select id="tt_unit" aria-label="Unidad de la testosterona">
           <option value="pg/mL">pg/mL</option>
           <option value="ng/dL">ng/dL</option>
-          <option value="ng/mL" selected>ng/mL</option>
-          <option value="µg/L">µg/L</option>
+          <option value="ng/mL" selected>ng/mL - µg/L</option>
           <option value="pmol/L">pmol/L</option>
           <option value="nmol/L">nmol/L</option>
         </select>
@@ -687,7 +722,7 @@
       <p>La más práctica para el día a día o cuando hablas de dosis en "rayitas". Calcula los mL (<code>rayitas × valor de rayita</code>) y los mg (<code>mL × concentración</code>).</p>
 
       <h3>Pestaña Niveles</h3>
-      <p>Convierte tus niveles en sangre de estradiol (E2) y testosterona (TT) entre unidades. Escribe el valor, elige en el desplegable la unidad que pone tu analítica y verás el mismo nivel en las demás unidades.</p>
+      <p>Convierte tus niveles en sangre de estradiol (E2) y testosterona (TT) entre unidades. Escribe el valor, elige en el desplegable la unidad que pone tu analítica y verás el mismo nivel en las demás unidades. Toca cualquier fila de resultados para pasar ese valor y esa unidad a la casilla.</p>
       <p><strong>Unidades de masa:</strong> <code>1 ng/mL = 1 µg/L = 100 ng/dL = 1.000 pg/mL</code></p>
       <p><strong>Unidades molares:</strong> Dependen de cada hormona. Estradiol: <code>1 pg/mL = 3,671 pmol/L</code>. Testosterona: <code>1 ng/mL = 3,467 nmol/L = 3.467 pmol/L</code>.</p>
 
@@ -826,13 +861,26 @@
   // Cuántos pg/mL equivale 1 unidad. pmol/L y nmol/L dependen de la masa molar:
   // estradiol 272,38 g/mol y testosterona 288,42 g/mol.
   const HORMONES = {
-    e2: { def: "pg/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "µg/L": 1000, "pmol/L": 272.38 / 1000 } },
-    tt: { def: "ng/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "µg/L": 1000, "pmol/L": 288.42 / 1000, "nmol/L": 288.42 } }
+    e2: { def: "pg/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "pmol/L": 272.38 / 1000 } },
+    tt: { def: "ng/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "pmol/L": 288.42 / 1000, "nmol/L": 288.42 } }
   };
+  // ng/mL y µg/L son el mismo valor: se muestran juntos
+  const UNIT_LABEL = { "ng/mL": "ng/mL - µg/L" };
+  const label = (u) => UNIT_LABEL[u] || u;
+  // Valor exacto en pg/mL tras tocar una fila, para que no se acumule redondeo
+  const exactPg = { e2: null, tt: null };
+  const UP_ICON = '<svg class="lv-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 
   function fmtLevel(n) {
     if (!Number.isFinite(n)) return "—";
     const opts = Math.abs(n) >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 4 };
+    return new Intl.NumberFormat("es-ES", opts).format(n);
+  }
+
+  // Valor para escribir en la casilla: mismo redondeo que la fila, sin separador de miles
+  function inputLevel(n) {
+    const opts = Math.abs(n) >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 4 };
+    opts.useGrouping = false;
     return new Intl.NumberFormat("es-ES", opts).format(n);
   }
 
@@ -841,19 +889,43 @@
     const unit = $(key + "_unit").value;
     const raw = $(key).value;
     const v = parse(raw);
-    const pg = raw.trim() === "" ? NaN : v * h.factors[unit];
+    let pg = raw.trim() === "" ? NaN : v * h.factors[unit];
+    if (exactPg[key] !== null && Number.isFinite(pg)) pg = exactPg[key];
     const list = $(key + "_list");
     list.textContent = "";
     Object.keys(h.factors).forEach((u) => {
       if (u === unit) return;
+      const value = pg / h.factors[u];
+      const ok = Number.isFinite(value);
       const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lv-btn";
+      btn.disabled = !ok;
+      btn.setAttribute("aria-label", ok ? "Usar " + fmtLevel(value) + " " + label(u) + " como valor de partida" : label(u));
       const unitEl = document.createElement("span");
       unitEl.className = "lv-unit";
-      unitEl.textContent = u;
+      unitEl.textContent = label(u);
+      const right = document.createElement("span");
+      right.className = "lv-right";
       const valEl = document.createElement("span");
       valEl.className = "lv-value";
-      valEl.textContent = fmtLevel(pg / h.factors[u]);
-      li.append(unitEl, valEl);
+      valEl.textContent = fmtLevel(value);
+      right.append(valEl);
+      right.insertAdjacentHTML("beforeend", UP_ICON);
+      btn.append(unitEl, right);
+      btn.addEventListener("click", () => {
+        const input = $(key);
+        input.value = inputLevel(value);
+        input.classList.remove("invalid");
+        $(key + "_unit").value = u;
+        exactPg[key] = pg;
+        save(key, input.value);
+        save(key + "_unit", u);
+        calcLevel(key);
+        flashSaved();
+      });
+      li.appendChild(btn);
       list.appendChild(li);
     });
   }
@@ -864,16 +936,19 @@
     const storedVal = load(key);
     const storedUnit = load(key + "_unit");
     input.value = storedVal !== null ? storedVal : "";
-    select.value = (storedUnit && HORMONES[key].factors[storedUnit]) ? storedUnit : HORMONES[key].def;
+    const unitOk = storedUnit === "µg/L" ? "ng/mL" : storedUnit;
+    select.value = (unitOk && HORMONES[key].factors[unitOk]) ? unitOk : HORMONES[key].def;
 
     input.addEventListener("input", () => {
       const v = input.value;
       input.classList.toggle("invalid", v.trim() !== "" && isNaN(parse(v)));
+      exactPg[key] = null;
       save(key, v);
       calcLevel(key);
       flashSaved();
     });
     select.addEventListener("change", () => {
+      exactPg[key] = null;
       save(key + "_unit", select.value);
       calcLevel(key);
       flashSaved();
@@ -882,9 +957,13 @@
   });
 
   // ---------- Pestañas ----------
+  function setDocTitle() {
+    document.title = $("tabNiveles").checked ? "Calculadora niveles" : "Calculadora de dosis";
+  }
   if (load("tab") === "niveles") $("tabNiveles").checked = true;
-  $("tabDosis").addEventListener("change", () => save("tab", "dosis"));
-  $("tabNiveles").addEventListener("change", () => save("tab", "niveles"));
+  setDocTitle();
+  $("tabDosis").addEventListener("change", () => { save("tab", "dosis"); setDocTitle(); });
+  $("tabNiveles").addEventListener("change", () => { save("tab", "niveles"); setDocTitle(); });
 
   // ---------- Modo claro / oscuro ----------
   const root = document.documentElement;
@@ -933,6 +1012,7 @@
     Object.keys(HORMONES).forEach((key) => {
       $(key).value = "";
       $(key).classList.remove("invalid");
+      exactPg[key] = null;
       $(key + "_unit").value = HORMONES[key].def;
       save(key, "");
       save(key + "_unit", HORMONES[key].def);
