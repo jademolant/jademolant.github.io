@@ -412,7 +412,7 @@
     color: var(--accent);
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
-    text-align: right;
+    text-align: left;
     min-width: 0;
   }
   .level-list .lv-unit {
@@ -731,7 +731,7 @@
       <p>Las casillas grandes son las tuyas: Escribe y el resultado cambia al momento. Puedes usar coma o punto para los decimales.</p>
       <p>Todo lo que escribes se guarda en este navegador, así que al volver a abrir la página lo encontrarás tal cual.</p>
 
-      <div class="warning">Utilidad creada por Jade. Versión 5.1. 6 de Diciembre de 2026</div>
+      <div class="warning">Utilidad creada por Jade. Versión 5.2.<br>6 de diciembre de 2026</div>
 
       <button class="reset-btn" id="resetBtn" type="button">Restablecer valores</button>
     </div>
@@ -912,9 +912,9 @@
       const valEl = document.createElement("span");
       valEl.className = "lv-value";
       valEl.textContent = fmtLevel(value);
-      right.append(valEl);
+      right.append(unitEl);
       right.insertAdjacentHTML("beforeend", UP_ICON);
-      btn.append(unitEl, right);
+      btn.append(valEl, right);
       btn.addEventListener("click", () => {
         const input = $(key);
         input.value = inputLevel(value);
