@@ -666,6 +666,7 @@
           <option value="ng/dL">ng/dL</option>
           <option value="ng/mL">ng/mL - µg/L</option>
           <option value="pmol/L">pmol/L</option>
+          <option value="nmol/L">nmol/L</option>
         </select>
       </div>
     </div>
@@ -724,13 +725,13 @@
       <h3>Pestaña Niveles</h3>
       <p>Convierte tus niveles en sangre de estradiol (E2) y testosterona (TT) entre unidades. Escribe el valor, elige en el desplegable la unidad que pone tu analítica y verás el mismo nivel en las demás unidades. Toca cualquier fila de resultados para pasar ese valor y esa unidad a la casilla.</p>
       <p><strong>Unidades de masa:</strong> <code>1 ng/mL = 1 µg/L = 100 ng/dL = 1.000 pg/mL</code></p>
-      <p><strong>Unidades molares:</strong> Dependen de cada hormona. Estradiol: <code>1 pg/mL = 3,671 pmol/L</code>. Testosterona: <code>1 ng/mL = 3,467 nmol/L = 3.467 pmol/L</code>.</p>
+      <p><strong>Unidades molares:</strong> Dependen de cada hormona. Estradiol: <code>1 pg/mL = 3,671 pmol/L = 0,003671 nmol/L</code>. Testosterona: <code>1 ng/mL = 3,467 nmol/L = 3.467 pmol/L</code>.</p>
 
       <h3>Qué puedes tocar</h3>
       <p>Las casillas grandes son las tuyas: Escribe y el resultado cambia al momento. Puedes usar coma o punto para los decimales.</p>
       <p>Todo lo que escribes se guarda en este navegador, así que al volver a abrir la página lo encontrarás tal cual.</p>
 
-      <div class="warning">Utilidad creada por Jade. Noviembre 2026</div>
+      <div class="warning">Utilidad creada por Jade. Versión 5.1. 6 de Diciembre de 2026</div>
 
       <button class="reset-btn" id="resetBtn" type="button">Restablecer valores</button>
     </div>
@@ -861,7 +862,7 @@
   // Cuántos pg/mL equivale 1 unidad. pmol/L y nmol/L dependen de la masa molar:
   // estradiol 272,38 g/mol y testosterona 288,42 g/mol.
   const HORMONES = {
-    e2: { def: "pg/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "pmol/L": 272.38 / 1000 } },
+    e2: { def: "pg/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "pmol/L": 272.38 / 1000, "nmol/L": 272.38 } },
     tt: { def: "ng/mL", factors: { "pg/mL": 1, "ng/dL": 10, "ng/mL": 1000, "pmol/L": 288.42 / 1000, "nmol/L": 288.42 } }
   };
   // ng/mL y µg/L son el mismo valor: se muestran juntos

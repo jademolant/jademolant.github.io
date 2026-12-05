@@ -1,6 +1,7 @@
 // Service worker: permite instalar la app y usarla sin conexión.
-// Sube el número de versión cuando cambies algún archivo para forzar la actualización.
-const CACHE = "calculadora-dosis-v5";
+// Sube el número de versión cuando cambies algún archivo para forzar la actualización
+// (y cámbialo también en la ayuda de index.html).
+const CACHE = "calculadora-dosis-v5.1";
 const FILES = [
   "./",
   "./index.html",
