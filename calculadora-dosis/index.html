@@ -361,6 +361,13 @@
   }
   .card-head { margin: 0 0 14px; }
   .card-head h2 { margin: 0; }
+  .formula {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .formula sub { font-size: 0.72em; line-height: 0; }
   .molar {
     margin: 4px 0 0 38px;
     font-size: 0.78rem;
@@ -654,7 +661,7 @@
   <div class="panel panel-niveles">
   <section class="card">
     <div class="card-head">
-      <h2><span class="badge">E2</span> Estradiol</h2>
+      <h2><span class="badge">E2</span> Estradiol <span class="formula">(C<sub>18</sub>H<sub>24</sub>O<sub>2</sub>)</span></h2>
       <p class="molar">Masa molar: 272,38 g/mol</p>
     </div>
     <label class="field-label" for="e2">Escribe tu nivel de estradiol</label>
@@ -675,7 +682,7 @@
 
   <section class="card">
     <div class="card-head">
-      <h2><span class="badge">TT</span> Testosterona</h2>
+      <h2><span class="badge">TT</span> Testosterona <span class="formula">(C<sub>19</sub>H<sub>28</sub>O<sub>2</sub>)</span></h2>
       <p class="molar">Masa molar: 288,42 g/mol</p>
     </div>
     <label class="field-label" for="tt">Escribe tu nivel de testosterona</label>
@@ -731,7 +738,7 @@
       <p>Las casillas grandes son las tuyas: Escribe y el resultado cambia al momento. Puedes usar coma o punto para los decimales.</p>
       <p>Todo lo que escribes se guarda en este navegador, así que al volver a abrir la página lo encontrarás tal cual.</p>
 
-      <div class="warning">Utilidad creada por Jade. Versión 5.2.<br>6 de diciembre de 2026</div>
+      <div class="warning">Utilidad creada por Jade. Versión 5.3.<br>6 de diciembre de 2026</div>
 
       <button class="reset-btn" id="resetBtn" type="button">Restablecer valores</button>
     </div>
